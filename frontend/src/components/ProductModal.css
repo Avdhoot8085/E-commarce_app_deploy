@@ -1,0 +1,152 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 9, 6, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  max-height: 88vh;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(12, 11, 8, 0.6);
+  border: none;
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  z-index: 2;
+}
+
+.modal-art {
+  position: relative;
+  width: 260px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 35% 30%, var(--disc-color) 0%, #100e0a 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-art-groove {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 237, 225, 0.14);
+}
+
+.g1 {
+  inset: 14%;
+}
+.g2 {
+  inset: 30%;
+}
+.g3 {
+  inset: 46%;
+  background: #100e0a;
+  border-color: rgba(242, 237, 225, 0.22);
+}
+
+.modal-body {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.modal-genre {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.modal-artist {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.modal-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0 0 24px;
+}
+
+.modal-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.modal-add-btn {
+  background: var(--amber);
+  border: none;
+  color: #16140f;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: opacity 0.15s ease;
+}
+
+.modal-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-stock {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.modal-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #d98d7a;
+}
+
+@media (max-width: 560px) {
+  .modal {
+    flex-direction: column;
+    max-height: 92vh;
+  }
+  .modal-art {
+    width: 100%;
+    aspect-ratio: 1.6 / 1;
+  }
+}

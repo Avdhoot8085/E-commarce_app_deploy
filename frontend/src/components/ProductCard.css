@@ -1,0 +1,121 @@
+.product-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  text-align: left;
+  color: var(--text);
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-3px);
+}
+
+.product-card:hover .product-art-groove {
+  animation-play-state: running;
+}
+
+.product-art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 35% 30%, var(--disc-color) 0%, #100e0a 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-art-groove {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 237, 225, 0.12);
+  animation: spin-slow 8s linear infinite;
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-art-groove {
+    animation: none;
+  }
+}
+
+.g1 {
+  inset: 18%;
+}
+.g2 {
+  inset: 32%;
+}
+.g3 {
+  inset: 46%;
+  background: #100e0a;
+  border-color: rgba(242, 237, 225, 0.2);
+}
+
+.product-info {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-genre {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.product-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.product-artist {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.product-meta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-price {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stock-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.stock-tag.low {
+  background: rgba(200, 155, 60, 0.15);
+  color: var(--amber);
+}
+
+.stock-tag.sold-out {
+  background: rgba(140, 63, 45, 0.2);
+  color: #d98d7a;
+}
